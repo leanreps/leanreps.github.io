@@ -10,15 +10,15 @@
 
 Passed to `src/layouts/Layout.astro`:
 
-- **`title`**: `LeanReps — AI Push-Up Counter & Form Tracker App`
-- **`description`**: `LeanReps automatically counts your push-ups and scores depth, elbow tuck, and tempo with your camera. 100% on-device & private. Download free.`
+- **`title`**: `LeanReps — Reps Counter & Form Tracker App`
+- **`description`**: `LeanReps automatically counts your reps and scores form, depth, and tempo with your camera. 100% on-device & private. Download free.`
 - **`canonicalUrl`**: Default (`https://leanreps.com/`)
 - **`image`**: Default (`https://leanreps.com/og-image.png`)
 - **`schema`**: JSON-LD `@graph` containing 3 entities:
   1. `WebSite` (`https://leanreps.com/#website`):
      - `name`: `LeanReps`
      - `url`: `https://leanreps.com/`
-     - `description`: `AI-powered camera push-up counter and form analysis app that runs 100% on-device.`
+     - `description`: `AI-powered camera rep counter and form analysis app that runs 100% on-device.`
      - `publisher`: `https://leanreps.com/#organization`
   2. `Organization` (`https://leanreps.com/#organization`):
      - `name`: `LeanReps`
@@ -27,17 +27,17 @@ Passed to `src/layouts/Layout.astro`:
      - `contactPoint`: `Customer Support` / `support@leanreps.com`
   3. `MobileApplication` (`https://leanreps.com/#app`):
      - `name`: `LeanReps`
-     - `alternateName`: `LeanReps — AI Push-Up Counter & Form Tracker`
+     - `alternateName`: `LeanReps — Reps Counter & Form Tracker`
      - `operatingSystem`: `iOS 18.2+, Android 8.0+`
      - `applicationCategory`: `HealthAndFitnessApplication`
      - `offers`: `price: "0"`, `priceCurrency: "USD"`, `availability: "https://schema.org/InStock"`
-     - `description`: `LeanReps automatically counts your push-ups and scores depth, elbow tuck, and tempo using your phone's camera. 100% on-device and private.`
+     - `description`: `LeanReps automatically counts your reps and scores form, depth, and tempo using your phone's camera. 100% on-device and private.`
      - `downloadUrl` / `installUrl`: `https://apps.apple.com/in/app/leanreps/id6813911526`
      - `screenshot`: `https://leanreps.com/og-image.png`
      - `featureList`:
-       - `Hands-free automatic push-up counting via device camera`
+       - `Hands-free automatic rep counting via device camera`
        - `Real-time depth and range of motion (ROM) scoring`
-       - `Elbow tuck and joint safety tracking to prevent shoulder flare`
+       - `Joint alignment and safety tracking across movements`
        - `Cadence and tempo analysis`
        - `100% on-device processing with zero cloud video upload`
        - `Offline workout tracking without account or login`

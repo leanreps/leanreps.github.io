@@ -25,15 +25,15 @@
   - Secondary text action: `Start another set`
 
 ### Right Column (Explanation & Breakdown)
-- **Eyebrow** (uppercase): `Push-Up Form Analysis`
+- **Eyebrow** (uppercase): `Rep Form Analysis`
 - **Section Heading (`<h2>`)**: `Real-time form tracking. One cue, not a report card.`
 - **Body Copy**:
-  > After every set, LeanReps evaluates your push-up biomechanics and gives you the single most impactful correction for your next workout. Open the rep-by-rep breakdown anytime for granular details.
+  > After every set, LeanReps evaluates your biomechanics and gives you the single most impactful correction for your next workout. Open the rep-by-rep breakdown anytime for granular details.
 - **3 Feature Bullets**:
   1. **Title**: `Depth & Range of Motion`
-     - **Description**: `Measures whether you reach full chest depth on each repetition.`
-  2. **Title**: `Elbow Tuck & Joint Safety`
-     - **Description**: `Tracks how close your elbows stay to your ribs to prevent shoulder flare.`
+     - **Description**: `Measures whether you reach full range of motion on each repetition.`
+  2. **Title**: `Alignment & Joint Safety`
+     - **Description**: `Tracks key joint angles and alignment to keep every rep safe and controlled.`
   3. **Title**: `Cadence & Tempo`
      - **Description**: `Ensures controlled descent and steady pacing as muscular fatigue sets in.`
 
@@ -53,4 +53,4 @@
 ## Consistency Rules & Invariants
 
 - Preserve `id="rep-scoring"` on the `<section>` element for `Nav.astro`.
-- The 3 scored form cues (**Depth**, **Elbow tuck**, **Tempo**) must stay consistent across `Hero.astro`, `FormScoring.astro`, `Layout.astro` meta descriptions, and `src/pages/index.astro` JSON-LD `featureList`.
+- Form scoring messaging (**form, depth, and tempo**; example mockup showing **Depth**, **Elbow tuck**, **Tempo**) must stay consistent across `Hero.astro`, `FormScoring.astro`, `Layout.astro` meta descriptions, and `src/pages/index.astro` JSON-LD `featureList`.

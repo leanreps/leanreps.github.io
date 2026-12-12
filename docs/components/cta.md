@@ -10,7 +10,7 @@
 
 - **Banner Heading (`<h2>`)**: `Put the phone down and start counting reps.`
 - **Subtitle**:
-  > Free to start. No account, no wearable required. Just prop your phone and let AI track your push-ups.
+  > Free to start. No account, no wearable required. Just prop your phone and let LeanReps track your reps.
 - **Download Badges**:
   1. App Store badge image (`/app-store-badge.svg`, alt: `Download on the App Store`)
   - *Note*: The Google Play badge (`/google-play-badge.svg`, alt: `Get it on Google Play`) is currently commented out in `Cta.astro` and hidden from rendered output.

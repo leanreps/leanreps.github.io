@@ -62,10 +62,10 @@ Any copy or structural edit across pages or components must keep these facts con
 - **Support Email**: `support@leanreps.com` (response SLA stated as within 24 hours)
 - **Privacy Email**: `privacy@leanreps.com`
 - **Core Product Claims**:
-  - Automatic hands-free push-up counting via device camera (0 mid-set screen taps)
-  - Scores 3 form cues: **Depth**, **Elbow tuck**, and **Tempo**
+  - Automatic hands-free rep counting via device camera (0 mid-set screen taps)
+  - Scores **form**, **depth**, and **tempo** (example mockup in `FormScoring.astro` illustrates **Depth**, **Elbow tuck**, and **Tempo**)
   - 100% on-device processing — no video recorded, saved, uploaded, or transmitted; no account/login required; works offline
-  - Standard push-ups (front view) supported first; incline, knee, diamond push-ups, and squats planned next
+  - Supports multiple bodyweight movements — including push-ups, squats, and more — with new variations added regularly
   - Free during initial rollout with zero ads and no credit card required
 
 ---

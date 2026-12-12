@@ -11,8 +11,8 @@
 
 | Prop | Type | Default Value |
 | :--- | :--- | :--- |
-| `title` | `string` | `"LeanReps — AI Push-Up Counter & Form Tracker App"` |
-| `description` | `string` | `"LeanReps automatically counts your push-ups and scores depth, elbow tuck, and tempo with your camera. 100% on-device & private. Download free."` |
+| `title` | `string` | `"LeanReps — Reps Counter & Form Tracker App"` |
+| `description` | `string` | `"LeanReps automatically counts your reps and scores form, depth, and tempo with your camera. 100% on-device & private. Download free."` |
 | `image` | `string` | `"https://leanreps.com/og-image.png"` |
 | `canonicalUrl` | `string` | `"https://leanreps.com/"` |
 | `schema` | `Record<string, any>` | `undefined` (optional JSON-LD injected into `<head>`) |
@@ -42,7 +42,7 @@ Every page wrapped in `Layout.astro` emits:
   - `og:url`: `{canonicalUrl}`
   - `og:title`: `{title}`
   - `og:description`: `{description}`
-  - `og:image`: `{image}` (`1200x630`, `og:image:alt`: `"LeanReps counting push-up reps on a phone screen"`)
+  - `og:image`: `{image}` (`1200x630`, `og:image:alt`: `"LeanReps counting reps on a phone screen"`)
 - **Twitter Card**:
   - `twitter:card`: `summary_large_image`
   - `twitter:url`: `{canonicalUrl}`

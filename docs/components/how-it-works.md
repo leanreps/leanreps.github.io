@@ -12,8 +12,8 @@
 - **Section Heading (`<h2>`)**: `Prop your phone. Reps count automatically.`
 - **3 Step Cards**:
   1. **Step `01`**
-     - Title: `Standard push-ups first`
-     - Body: `Standard push-ups, front view. Incline, knee, and diamond variations are next, followed by squats.`
+     - Title: `Pick your movement`
+     - Body: `Choose from supported bodyweight movements and start right away — with new ones added regularly.`
   2. **Step `02`**
      - Title: `Set the phone down`
      - Body: `About four feet away at floor level, whole body in frame. A countdown gives you time to get in position.`
@@ -38,4 +38,4 @@
 ## Consistency Rules & Invariants
 
 - Preserve `id="how"` on the `<section>` element because both `Nav.astro` (`#how`) and `src/pages/support/index.astro` (`/#how`) link directly to it.
-- Supported exercise scope ("Standard push-ups, front view" with incline, knee, diamond, and squats next) and setup distance ("About four feet away at floor level, whole body in frame") must stay aligned with the corresponding FAQ answers in `Faq.astro` and `src/pages/support/index.astro`.
+- Supported movement scope ("multiple bodyweight movements — including push-ups, squats, and more — with new variations added regularly") and setup distance ("About four feet away at floor level, whole body in frame") must stay aligned with the corresponding FAQ answers in `Faq.astro` and `src/pages/support/index.astro`.

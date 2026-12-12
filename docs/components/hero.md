@@ -9,14 +9,14 @@
 ## Exact Visible Content
 
 ### Left Column (Copy, CTAs & Stats)
-- **Eyebrow** (inside `<h1>`, uppercase): `AI Push-Up Counter & Form Tracker`
+- **Eyebrow** (inside `<h1>`, uppercase): `Reps Counter & Form Tracker`
 - **Main Headline (`<h1>`)**:
   ```text
   Focus on your set,
   We’ll handle the rest.
   ```
 - **Lead Paragraph**:
-  > LeanReps uses your camera to automatically count your push-ups and score your depth, elbow tuck, and tempo. No mid-set screen taps. Everything runs entirely on your device for total privacy.
+  > LeanReps uses your camera to automatically count your reps and score your form, depth, and tempo. No mid-set screen taps. Everything runs entirely on your device for total privacy.
 - **Download Badges**:
   1. App Store badge image (`/app-store-badge.svg`, alt: `Download on the App Store`)
   - *Note*: The Google Play badge (`/google-play-badge.svg`, alt: `Get it on Google Play`) is currently commented out in `Hero.astro` and hidden from rendered output.
@@ -61,5 +61,5 @@
 
 ## Consistency Rules & Invariants
 
-- Must keep core metrics aligned with the rest of the site: 3 form cues (`Depth`, `Elbow tuck`, `Tempo`), 0 mid-set taps, and 100% on-device processing.
+- Must keep core metrics aligned with the rest of the site: 3 form cues scored (`form, depth, and tempo`), 0 mid-set taps, and 100% on-device processing.
 - Must point the App Store badge to `https://apps.apple.com/in/app/leanreps/id6813911526`.

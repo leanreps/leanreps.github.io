@@ -35,7 +35,7 @@ Passed to `src/layouts/Layout.astro`:
 #### `01` `Information Collection and Use`
 > While using LeanReps, we prioritize your privacy by processing data locally. We do not require account registration or any personal identification to use the app.
 
-- **Camera and Video Data:** `We require access to your device's camera to count push-up repetitions, measure depth, and score elbow tuck and tempo. Important: All image and pose processing happens locally on your device. We do not upload, store, stream, or share your photos or camera feed to the cloud or our servers.`
+- **Camera and Video Data:** `We require access to your device's camera to count your repetitions, measure range of motion, and score form and tempo. Important: All image and pose processing happens locally on your device. We do not upload, store, stream, or share your photos or camera feed to the cloud or our servers.`
 - **No Account Data:** `We do not collect names, email addresses, passwords, phone numbers, or social media profiles.`
 - **No Diagnostic Data:** `We currently do not use any third-party crash reporting or usage analytics tools. Your app activity remains entirely on your device.`
 

@@ -13,7 +13,7 @@
 - **Section Heading (`<h2>`)**: `Track your workout progress. Keep 100% of your data private.`
 
 ### Left Card (Analytics & Personal Bests)
-- **Card Title (`<h3>`)**: `Push-Up Analytics & Personal Bests`
+- **Card Title (`<h3>`)**: `Workout Analytics & Personal Bests`
 - **Description**:
   > Reps per workout session, form breakdown averages, and personal records — all in one clean tab.
 - **Decorative Bar Chart**: 7 vertical bars (heights: `48%`, `62%`, `44%`, `76%`, `58%`, `88%` in translucent white; 7th bar at `70%` in `#AAEC58` with glow)

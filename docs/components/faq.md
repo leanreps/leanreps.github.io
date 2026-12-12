@@ -33,8 +33,8 @@
    **A:** `Prop it about four feet away at floor level, landscape, whole body in frame. A countdown gives you time to get down and set.`
 5. **Q:** `Do I need a tripod?`
    **A:** `No. Lean it against a wall, a water bottle, a shoe. It just needs to sit still and see all of you.`
-6. **Q:** `Which push-ups does it support?`
-   **A:** `Standard push-ups, front view, right now. Incline, knee, and diamond variations are next, followed by squats and other bodyweight movements.`
+6. **Q:** `Which movements does it support?`
+   **A:** `LeanReps supports multiple bodyweight movements — including push-ups, squats, and more — with new variations added regularly.`
 7. **Q:** `Does it work in a dark room?`
    **A:** `It needs enough light to clearly see your body outline. Normal indoor room lighting or daylight is plenty, but pitch darkness won't work.`
 8. **Q:** `Is my video recorded or uploaded?`
