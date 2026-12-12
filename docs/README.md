@@ -61,6 +61,9 @@ Any copy or structural edit across pages or components must keep these facts con
 - **App Store ID & URL**: `6813911526` / `https://apps.apple.com/in/app/leanreps/id6813911526`
 - **Support Email**: `support@leanreps.com` (response SLA stated as within 24 hours)
 - **Privacy Email**: `privacy@leanreps.com`
+- **Social Channels**:
+  - X (Twitter): `https://x.com/Lean_Reps` (`@Lean_Reps`)
+  - YouTube: `https://www.youtube.com/@Lean_Reps`
 - **Core Product Claims**:
   - Automatic hands-free rep counting via device camera (0 mid-set screen taps)
   - Scores **form**, **depth**, and **tempo** (example mockup in `FormScoring.astro` illustrates **Depth**, **Elbow tuck**, and **Tempo**)
@@ -74,9 +77,15 @@ Any copy or structural edit across pages or components must keep these facts con
 
 These differences exist in the current implementation and are explicitly noted in the respective component/page docs so contributors are aware before making changes:
 
-1. **Google Play Badge (Currently Hidden)**: The Google Play download badges in `Hero.astro` (`#cta`) and `Cta.astro` (`#`) are currently commented out with Astro comments (`{/* ... */}`) so they do not appear in rendered HTML; `public/google-play-badge.svg` remains in place for restoration once the Play Store URL is live.
+1. **Google Play Badge (Coming Soon)**: Both `Hero.astro` and `Cta.astro` render `/google-play-badge.svg` inside a non-interactive container with a `Coming soon` pill overlay instead of an active Play Store link until the Android listing is live.
 2. **Duplicated FAQ Content**: The 16-item `faqs` array and `FAQPage` JSON-LD schema are duplicated in both `src/components/Faq.astro` and `src/pages/support/index.astro`. Updates to FAQs must keep both files (and both docs) synchronized.
-3. **Subpage Navigation & Footer**: `src/pages/support/index.astro` and `src/pages/privacypolicy/index.astro` currently inline their own `<nav>` ("← Back to Home") and `<footer>` (including a `Home` link, `#AAEC58` active link highlight, `14px` wordmark, and hardcoded `© 2026 LeanReps. All rights reserved`) instead of importing `Nav.astro` and `Footer.astro`.
+3. **Subpage Navigation**: `src/pages/support/index.astro` and `src/pages/privacypolicy/index.astro` currently inline their own `<nav>` ("← Back to Home") instead of importing `Nav.astro` (while `Footer.astro` is shared across all pages).
+
+---
+
+## Deferred Work
+
+- Pending follow-up tasks (including Phase 2 YouTube video & `VideoObject` schema integration) are tracked in [Website TODO](./todo.md). Completed items are deleted from `docs/todo.md` upon completion.
 
 ---
 

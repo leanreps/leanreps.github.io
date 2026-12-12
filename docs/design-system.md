@@ -43,8 +43,10 @@ Every page wrapped in `Layout.astro` emits:
   - `og:title`: `{title}`
   - `og:description`: `{description}`
   - `og:image`: `{image}` (`1200x630`, `og:image:alt`: `"LeanReps counting reps on a phone screen"`)
-- **Twitter Card**:
+- **Twitter Card** (`name="twitter:*"`):
   - `twitter:card`: `summary_large_image`
+  - `twitter:site`: `@Lean_Reps`
+  - `twitter:creator`: `@Lean_Reps`
   - `twitter:url`: `{canonicalUrl}`
   - `twitter:title`: `{title}`
   - `twitter:description`: `{description}`
@@ -131,7 +133,7 @@ Used consistently in `Nav.astro`, `Footer.astro`, and subpage headers/footers:
 | File | Purpose |
 | :--- | :--- |
 | `public/app-store-badge.svg` | Apple App Store download badge (used in `Hero.astro` and `Cta.astro`) |
-| `public/google-play-badge.svg` | Google Play badge (retained in `public/`; currently commented out in `Hero.astro` and `Cta.astro`) |
+| `public/google-play-badge.svg` | Google Play badge (used in `Hero.astro` and `Cta.astro` with a `Coming soon` pill) |
 | `public/og-image.png` | Default Open Graph & schema screenshot (`1200x630`) |
 | `public/apple-touch-icon.png` | `180x180` icon (also referenced as `Organization.logo` in `index.astro` schema) |
 | `public/favicon.svg`, `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `favicon-48x48.png` | Site favicons |

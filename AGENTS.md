@@ -14,6 +14,7 @@ The `docs/` directory is the canonical source of truth for the LeanReps website 
 
 - [Documentation Index](docs/README.md)
 - [Design System & Layout](docs/design-system.md)
+- [Website TODO](docs/todo.md)
 - Component Specs: [Nav](docs/components/nav.md), [Hero](docs/components/hero.md), [How It Works](docs/components/how-it-works.md), [Form Scoring](docs/components/form-scoring.md), [Streak](docs/components/streak.md), [Progress & Privacy](docs/components/progress-privacy.md), [FAQ](docs/components/faq.md), [CTA](docs/components/cta.md), [Footer](docs/components/footer.md)
 - Page Specs: [Home](docs/pages/home.md), [Support](docs/pages/support.md), [Privacy Policy](docs/pages/privacy-policy.md)
 
@@ -27,10 +28,11 @@ The `docs/` directory is the canonical source of truth for the LeanReps website 
 3. **Verify Cross-Site Invariants**:
    - **Anchors**: Keep `Nav.astro` anchor links (`#how`, `#rep-scoring`, `#streak`, `#your-data`, `#faq`, `#cta`) aligned with section `id` attributes on `src/pages/index.astro`.
    - **Trailing Slashes**: Keep trailing slashes on all internal routes (`/support/`, `/privacypolicy/`, `/#how`) to match `trailingSlash: 'always'` in `astro.config.mjs`.
-   - **Shared Brand Facts**: Keep OS support (`iOS 18.2+`, `Android 8.0+`), App Store URL (`https://apps.apple.com/in/app/leanreps/id6813911526`), emails (`support@leanreps.com`, `privacy@leanreps.com`), scored dimensions (`Form`, `Depth`, `Tempo`, with `Depth`/`Elbow tuck`/`Tempo` in the `FormScoring.astro` example mockup), and on-device privacy claims aligned across all components, pages, and JSON-LD schemas.
+   - **Shared Brand Facts**: Keep OS support (`iOS 18.2+`, `Android 8.0+`), App Store URL (`https://apps.apple.com/in/app/leanreps/id6813911526`), emails (`support@leanreps.com`, `privacy@leanreps.com`), official social profiles (`https://x.com/Lean_Reps` / `@Lean_Reps`, `https://www.youtube.com/@Lean_Reps`), scored dimensions (`Form`, `Depth`, `Tempo`, with `Depth`/`Elbow tuck`/`Tempo` in the `FormScoring.astro` example mockup), and on-device privacy claims aligned across all components, pages, and JSON-LD schemas.
    - **FAQ Parity**: Keep FAQ items and `FAQPage` JSON-LD synchronized between `src/components/Faq.astro` and `src/pages/support/index.astro` (and their docs).
-   - **Subpage Nav & Footer Awareness**: `src/pages/support/index.astro` and `src/pages/privacypolicy/index.astro` currently inline their own `<nav>` and `<footer>`; check both subpages alongside `Nav.astro` and `Footer.astro` when updating shared header/footer details.
+   - **Subpage Nav & Footer Awareness**: `src/pages/support/index.astro` and `src/pages/privacypolicy/index.astro` currently inline their own `<nav>`, while all pages share `src/components/Footer.astro`; check both subpages alongside `Nav.astro` when updating shared header details.
 4. **Build Verification**: Run `npm run build` after website changes to verify clean Astro compilation and sitemap output.
+5. **TODO Maintenance (`docs/todo.md`)**: Check `docs/todo.md` when starting or wrapping up work; whenever any TODO item is finished, delete that completed part from `docs/todo.md` in the same change.
 
 ## Documentation
 

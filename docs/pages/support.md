@@ -50,6 +50,7 @@ Passed to `src/layouts/Layout.astro`:
    - Links:
      - `Privacy Policy →` (`/privacypolicy/`)
      - `How It Works Guide →` (`/#how`)
+     - `Updates on X →` (`https://x.com/Lean_Reps`)
 
 ### 5. FAQ Section
 - **Eyebrow** (uppercase): `Knowledge Base`
@@ -89,13 +90,15 @@ Passed to `src/layouts/Layout.astro`:
   16. **Q:** `Do I need headphones for the voice cues?`
       **A:** `No, your phone's built-in speaker is plenty. Voice cues can be toggled on or off per exercise in Settings, and you can also adjust default values and targets for each exercise.`
 
-### 6. Inline Footer
-*(Not imported from `Footer.astro`)*
-- **Left**: `22x22` SVG brand mark + `14px` `LeanReps` wordmark + hardcoded `© 2026 LeanReps. All rights reserved`
+### 6. Footer (`Footer.astro`)
+*(Uses shared [`Footer`](../components/footer.md) with `active="support" showHomeLink compact`)*
+- **Left**: `22x22` SVG brand mark + `14px` `LeanReps` wordmark + `© {year} LeanReps. All rights reserved`
 - **Right Links**:
   - `Home` -> `/` (`#8b99b0`)
   - `Privacy` -> `/privacypolicy/` (`#8b99b0`)
   - `Support` -> `/support/` (active highlight `#AAEC58`)
+  - `@Lean_Reps` -> `https://x.com/Lean_Reps`
+  - `YouTube` -> `https://www.youtube.com/@Lean_Reps`
 
 ---
 

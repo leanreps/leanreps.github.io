@@ -24,6 +24,7 @@ Passed to `src/layouts/Layout.astro`:
      - `name`: `LeanReps`
      - `url`: `https://leanreps.com/`
      - `logo`: `https://leanreps.com/apple-touch-icon.png` (`180x180`)
+     - `sameAs`: `["https://x.com/Lean_Reps", "https://www.youtube.com/@Lean_Reps"]`
      - `contactPoint`: `Customer Support` / `support@leanreps.com`
   3. `MobileApplication` (`https://leanreps.com/#app`):
      - `name`: `LeanReps`

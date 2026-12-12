@@ -57,13 +57,15 @@ Passed to `src/layouts/Layout.astro`:
 - **Prompt**: `If you have any questions about this Privacy Policy, please contact us:`
 - **Contact Pill**: `By email:` `privacy@leanreps.com` (`mailto:privacy@leanreps.com`)
 
-### 4. Inline Footer
-*(Not imported from `Footer.astro`)*
-- **Left**: `22x22` SVG brand mark + `14px` `LeanReps` wordmark + hardcoded `© 2026 LeanReps. All rights reserved`
+### 4. Footer (`Footer.astro`)
+*(Uses shared [`Footer`](../components/footer.md) with `active="privacy" showHomeLink compact`)*
+- **Left**: `22x22` SVG brand mark + `14px` `LeanReps` wordmark + `© {year} LeanReps. All rights reserved`
 - **Right Links**:
   - `Home` -> `/` (`#8b99b0`)
   - `Privacy` -> `/privacypolicy/` (active highlight `#AAEC58`)
   - `Support` -> `/support/` (`#8b99b0`)
+  - `@Lean_Reps` -> `https://x.com/Lean_Reps`
+  - `YouTube` -> `https://www.youtube.com/@Lean_Reps`
 
 ---
 
