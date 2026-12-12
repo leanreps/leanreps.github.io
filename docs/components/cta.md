@@ -21,7 +21,7 @@
 
 - **App Store Link**: `https://apps.apple.com/in/app/leanreps/id6813911526` (`target="_blank" rel="noopener noreferrer"`, `aria-label="Download on the App Store"`)
 - **Google Play Badge (Coming Soon)**: Non-interactive `<div>` wrapper (`#0B0E11` backdrop, `border-radius: 6px`, `cursor: default`) displaying muted `/google-play-badge.svg` (`opacity: .6; filter: saturate(.75)`) with an uppercase `Coming soon` pill (`#0B0E11` background, `1.5px solid #AAEC58` border, `#AAEC58` `Space Grotesk` text).
-- **Badge Media**: `/app-store-badge.svg` and `/google-play-badge.svg` rendered at `height: 50px; width: auto` (slightly larger than the `48px` height in `Hero.astro`).
+- **Badge Media**: `/app-store-badge.svg` and `/google-play-badge.svg` rendered at `height: 50px; width: auto` (slightly larger than the `48px` height in `Hero.astro`) with `loading="lazy"` and `decoding="async"` since this section sits below the fold.
 
 ---
 
