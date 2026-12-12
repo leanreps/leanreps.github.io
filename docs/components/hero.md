@@ -19,9 +19,9 @@
   > LeanReps uses your camera to automatically count your reps and score your form, depth, and tempo. No mid-set screen taps. Everything runs entirely on your device for total privacy.
 - **Download Badges**:
   1. App Store badge image (`/app-store-badge.svg`, alt: `Download on the App Store`)
-  - *Note*: The Google Play badge (`/google-play-badge.svg`, alt: `Get it on Google Play`) is currently commented out in `Hero.astro` and hidden from rendered output.
+  2. Google Play badge image (`/google-play-badge.svg`, alt: `Get it on Google Play (Coming soon)`) with an overlaid `Coming soon` pill badge
 - **Hero Stats Row** (3 metrics):
-  1. `3` — `form cues scored`
+  1. `Live` — `form & rep scoring`
   2. `0` — `taps during a set`
   3. `100%` — `on-device`
 
@@ -37,8 +37,8 @@
 ## Links, Media & Animation
 
 - **App Store Link**: `https://apps.apple.com/in/app/leanreps/id6813911526` (`target="_blank" rel="noopener noreferrer"`, `aria-label="Download on the App Store"`)
-- **Google Play Link (Hidden)**: Commented out in source (`#cta`, `aria-label="Get it on Google Play"`); not rendered in HTML.
-- **Badge Media**: `/app-store-badge.svg` rendered at `height: 48px; width: auto` (`/google-play-badge.svg` is retained in `public/` while commented out).
+- **Google Play Badge (Coming Soon)**: Non-interactive `<div>` wrapper (`cursor: default`) displaying muted `/google-play-badge.svg` (`opacity: .55; filter: saturate(.75)`) with an uppercase `Coming soon` pill (`#0B0E11` background, `rgba(170,236,88,.55)` border, `#AAEC58` `Space Grotesk` text).
+- **Badge Media**: `/app-store-badge.svg` and `/google-play-badge.svg` rendered at `height: 48px; width: auto`.
 - **Counter Animation**: Uses global `@keyframes pfCount` (`2.6s ease-in-out infinite`) defined in `src/layouts/Layout.astro`.
 
 ---
@@ -61,5 +61,5 @@
 
 ## Consistency Rules & Invariants
 
-- Must keep core metrics aligned with the rest of the site: 3 form cues scored (`form, depth, and tempo`), 0 mid-set taps, and 100% on-device processing.
+- Must keep core metrics aligned with the rest of the site: live form & rep scoring (`form, depth, and tempo`), 0 mid-set taps, and 100% on-device processing.
 - Must point the App Store badge to `https://apps.apple.com/in/app/leanreps/id6813911526`.

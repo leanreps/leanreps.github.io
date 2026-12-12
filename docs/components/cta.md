@@ -13,15 +13,15 @@
   > Free to start. No account, no wearable required. Just prop your phone and let LeanReps track your reps.
 - **Download Badges**:
   1. App Store badge image (`/app-store-badge.svg`, alt: `Download on the App Store`)
-  - *Note*: The Google Play badge (`/google-play-badge.svg`, alt: `Get it on Google Play`) is currently commented out in `Cta.astro` and hidden from rendered output.
+  2. Google Play badge image (`/google-play-badge.svg`, alt: `Get it on Google Play (Coming soon)`) with an overlaid `Coming soon` pill badge
 
 ---
 
 ## Links & Media
 
 - **App Store Link**: `https://apps.apple.com/in/app/leanreps/id6813911526` (`target="_blank" rel="noopener noreferrer"`, `aria-label="Download on the App Store"`)
-- **Google Play Link (Hidden)**: Commented out in source (`#`, `aria-label="Get it on Google Play"`); not rendered in HTML.
-- **Badge Media**: `/app-store-badge.svg` rendered at `height: 50px; width: auto` (slightly larger than the `48px` height in `Hero.astro`; `/google-play-badge.svg` is retained in `public/` while commented out).
+- **Google Play Badge (Coming Soon)**: Non-interactive `<div>` wrapper (`#0B0E11` backdrop, `border-radius: 6px`, `cursor: default`) displaying muted `/google-play-badge.svg` (`opacity: .6; filter: saturate(.75)`) with an uppercase `Coming soon` pill (`#0B0E11` background, `1.5px solid #AAEC58` border, `#AAEC58` `Space Grotesk` text).
+- **Badge Media**: `/app-store-badge.svg` and `/google-play-badge.svg` rendered at `height: 50px; width: auto` (slightly larger than the `48px` height in `Hero.astro`).
 
 ---
 
