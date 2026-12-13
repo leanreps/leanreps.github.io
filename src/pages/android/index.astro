@@ -1,0 +1,114 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import { ANDROID_WAITLIST_URL, APP_STORE_URL, SITE_URL } from '../../data/site';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${SITE_URL}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Android Waitlist',
+      item: `${SITE_URL}/android/`,
+    },
+  ],
+};
+---
+
+<Layout
+  title="LeanReps for Android (Coming Soon) — Early Access Waitlist"
+  description="LeanReps is coming soon to Android 8.0+. Join the waitlist to get notified at launch or request early closed beta access for automatic camera rep counting and form coaching."
+  canonicalUrl={`${SITE_URL}/android/`}
+  schema={schema}
+>
+  <div class="page-shell page-shell--col">
+    <Nav variant="subpage" />
+
+    <main class="subpage-main">
+      <!-- HERO -->
+      <div style="text-align:center;margin-bottom:44px">
+        <div class="section-eyebrow" style="font-size:12px;font-family:'Space Grotesk',sans-serif">
+          Android 8.0+ &bull; Coming Soon
+        </div>
+        <h1 style="margin:14px auto 0;font-size:48px;line-height:1.06;font-weight:700;letter-spacing:-.03em;max-width:660px">
+          LeanReps for Android
+        </h1>
+        <p style="margin:18px auto 0;max-width:560px;font-size:16.5px;line-height:1.6;color:rgba(242,244,245,.7)">
+          Automatic camera rep counting and real-time form coaching are on the way to Android. Leave your email to get notified on launch day or request early closed beta access.
+        </p>
+      </div>
+
+      <!-- WAITLIST CTA CARD -->
+      <div class="support-hero-card" style="border-radius:28px;background:rgba(255,255,255,.04);border:1px solid rgba(170,236,88,.25);padding:38px 36px;position:relative;overflow:hidden;box-shadow:0 20px 50px -20px rgba(0,0,0,0.6)">
+        <div style="position:absolute;top:0;right:0;width:320px;height:100%;background:radial-gradient(circle at right center, rgba(170,236,88,0.1) 0%, transparent 70%);pointer-events:none"></div>
+        <div style="position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap">
+          <div style="max-width:500px">
+            <h2 style="margin:0;font-size:24px;font-weight:700;color:#F2F4F5;letter-spacing:-.015em">
+              Join the Android Waitlist
+            </h2>
+            <p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:rgba(242,244,245,.75)">
+              Takes less than 15 seconds. Zero spam — we will only contact you about early Android beta access or the public Google Play release.
+            </p>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+            <a
+              href={ANDROID_WAITLIST_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-lime"
+              style="padding:14px 28px;font-size:15px"
+            >
+              <span>Join Waitlist Form</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <span style="font-size:12px;color:#8b99b0;font-family:'Space Grotesk',sans-serif">
+              Opens Google Form in a new tab
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- WHAT TO EXPECT -->
+      <div style="margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));gap:20px">
+        <div class="card-surface" style="border-radius:20px;padding:24px 22px">
+          <div style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#AAEC58;margin-bottom:8px">On-Device AI</div>
+          <h3 style="margin:0;font-size:17px;font-weight:600;color:#F2F4F5">100% Local Processing</h3>
+          <p style="margin:10px 0 0;font-size:13.5px;line-height:1.55;color:rgba(242,244,245,.65)">
+            Just like iOS, camera frames run strictly on your Android device and are discarded immediately. No cloud upload or account required.
+          </p>
+        </div>
+
+        <div class="card-surface" style="border-radius:20px;padding:24px 22px">
+          <div style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#AAEC58;margin-bottom:8px">Movements</div>
+          <h3 style="margin:0;font-size:17px;font-weight:600;color:#F2F4F5">All 6 Bodyweight Exercises</h3>
+          <p style="margin:10px 0 0;font-size:13.5px;line-height:1.55;color:rgba(242,244,245,.65)">
+            Push-ups, squats, jumping jacks, standing knee raises, plank shoulder taps, and lunges with depth, alignment, and tempo scoring.
+          </p>
+        </div>
+
+        <div class="card-surface" style="border-radius:20px;padding:24px 22px">
+          <div style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#AAEC58;margin-bottom:8px">Available Today</div>
+          <h3 style="margin:0;font-size:17px;font-weight:600;color:#F2F4F5">Also Have an iPhone or iPad?</h3>
+          <p style="margin:10px 0 0;font-size:13.5px;line-height:1.55;color:rgba(242,244,245,.65)">
+            LeanReps is already live on iOS 18.2+ and free to download with zero ads.
+          </p>
+          <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" style="margin-top:10px;display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600">
+            <span>Download on App Store</span> &rarr;
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <Footer active="android" showHomeLink compact />
+  </div>
+</Layout>

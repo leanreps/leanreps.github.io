@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { APP_STORE_URL } from '../data/site';
+---
+
+<Layout
+  title="Page Not Found — LeanReps"
+  description="The page you requested could not be found on LeanReps."
+  noindex={true}
+>
+  <div class="page-shell page-shell--col">
+    <Nav variant="subpage" />
+
+    <main class="subpage-main" style="display:flex;align-items:center;justify-content:center">
+      <div class="card-surface card-surface--lg" style="max-width:620px;width:100%;text-align:center;border-color:rgba(170,236,88,.22)">
+        <div class="section-eyebrow" style="font-family:'Space Grotesk',sans-serif">404 · Page Not Found</div>
+        <h1 style="margin:14px auto 0;font-size:44px;line-height:1.06;font-weight:700;letter-spacing:-.03em">
+          That set didn’t count.
+        </h1>
+        <p style="margin:16px auto 0;max-width:460px;font-size:16px;line-height:1.6;color:rgba(242,244,245,.7)">
+          The page you’re looking for doesn’t exist or may have moved. Head back home or jump straight to what you need.
+        </p>
+
+        <div style="margin-top:28px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap">
+          <a href="/" class="btn-lime">Back to Home</a>
+          <a href="/support/" class="btn-outline">Support &amp; FAQ</a>
+          <a href="/android/" class="btn-outline">Android Waitlist</a>
+        </div>
+
+        <div style="margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;font-size:13.5px">
+          <a href="/#exercises">Supported Exercises &rarr;</a>
+          <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">Download on iOS App Store &rarr;</a>
+        </div>
+      </div>
+    </main>
+
+    <Footer showHomeLink compact />
+  </div>
+</Layout>

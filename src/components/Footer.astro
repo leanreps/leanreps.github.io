@@ -1,7 +1,9 @@
 ---
-// Footer component
+import BrandMark from './BrandMark.astro';
+import { SOCIAL_LINKS } from '../data/site';
+
 interface Props {
-  active?: 'privacy' | 'support';
+  active?: 'privacy' | 'support' | 'android';
   showHomeLink?: boolean;
   compact?: boolean;
 }
@@ -14,48 +16,23 @@ const {
 
 const year = new Date().getFullYear();
 
-const footerStyle = compact
-  ? 'max-width:1120px;margin:0 auto;padding:48px 32px;border-top:1px solid rgba(255,255,255,.07);width:100%'
-  : 'max-width:1120px;margin:56px auto 0;padding:56px 32px 48px;border-top:1px solid rgba(255,255,255,.07)';
-
-const wordmarkSize = compact ? '14px' : '15px';
-
 const navLinks = [
   ...(showHomeLink ? [{ href: '/', label: 'Home', isActive: false }] : []),
+  { href: '/android/', label: 'Android', isActive: active === 'android' },
   { href: '/privacypolicy/', label: 'Privacy', isActive: active === 'privacy' },
   { href: '/support/', label: 'Support', isActive: active === 'support' },
 ];
-
-const socialLinks = [
-  {
-    href: 'https://x.com/Lean_Reps',
-    label: '@Lean_Reps',
-    ariaLabel: 'LeanReps on X',
-    path: 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z',
-  },
-  {
-    href: 'https://www.youtube.com/@Lean_Reps',
-    label: 'YouTube',
-    ariaLabel: 'LeanReps on YouTube',
-    path: 'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z',
-  },
-];
 ---
-<footer style={footerStyle}>
-  <div class="footer-inner" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px">
-    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+<footer class:list={['footer-root', { 'footer-root--compact': compact }]}>
+  <div class="footer-inner">
+    <div class="footer-brand">
       <div style="display:flex;align-items:center;gap:10px">
-        <svg width="22" height="22" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-          <path d="M52 68 L100 108 L148 60" stroke="#AAEC58" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M52 108 L100 68 L148 108" stroke="#AAEC58" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
-          <line x1="80" y1="140" x2="120" y2="140" stroke="#AAEC58" stroke-width="12" stroke-linecap="round" opacity="0.85"/>
-        </svg>
-        <span style={`font-size:${wordmarkSize};letter-spacing:-.01em;line-height:1`}><span style="color:#F2F4F5;font-weight:700">Lean</span><span style="color:#F2F4F5;font-weight:400;opacity:0.75">Reps</span></span>
+        <BrandMark size={22} wordmarkSize={compact ? '14px' : '15px'} compactWordmark />
       </div>
-      <span class="footer-copy" style="font-size:12.5px;font-weight:400;color:rgba(139,153,176,.65)">© {year} LeanReps. All rights reserved</span>
+      <span class="footer-copy">© {year} LeanReps. All rights reserved</span>
     </div>
-    <div class="footer-links" style="display:flex;align-items:center;flex-wrap:wrap;gap:24px;font-size:13px;font-weight:500">
-      <div style="display:flex;align-items:center;gap:26px">
+    <div class="footer-links">
+      <div class="footer-nav-group">
         {navLinks.map((link) => (
           <a href={link.href} class:list={['footer-link', { 'footer-link--active': link.isActive }]}>
             {link.label}
@@ -63,8 +40,8 @@ const socialLinks = [
         ))}
       </div>
       <span class="footer-divider" aria-hidden="true"></span>
-      <div style="display:flex;align-items:center;gap:20px">
-        {socialLinks.map((social) => (
+      <div class="footer-social-group">
+        {SOCIAL_LINKS.map((social) => (
           <a
             href={social.href}
             target="_blank"
@@ -82,39 +59,3 @@ const socialLinks = [
     </div>
   </div>
 </footer>
-
-<style>
-  .footer-link {
-    color: #8b99b0;
-    text-decoration: none;
-    transition: color 0.15s ease;
-  }
-
-  .footer-link:hover,
-  .footer-link--active {
-    color: #AAEC58;
-  }
-
-  .footer-social-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .footer-divider {
-    width: 1px;
-    height: 14px;
-    background: rgba(255, 255, 255, 0.12);
-  }
-
-  @media (max-width: 640px) {
-    .footer-links {
-      justify-content: center;
-      gap: 16px 22px !important;
-    }
-
-    .footer-divider {
-      display: none;
-    }
-  }
-</style>

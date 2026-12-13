@@ -1,35 +1,40 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
+import { PRIVACY_EMAIL, SITE_URL } from '../../data/site';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${SITE_URL}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Privacy Policy',
+      item: `${SITE_URL}/privacypolicy/`,
+    },
+  ],
+};
 ---
 
 <Layout
   title="Privacy Policy — LeanReps"
   description="Privacy Policy for the LeanReps mobile application operated by The LeanReps Team. Learn how on-device camera processing and workout data are handled."
-  canonicalUrl="https://leanreps.com/privacypolicy/"
+  canonicalUrl={`${SITE_URL}/privacypolicy/`}
+  schema={schema}
 >
-  <div style="background:#05070a;color:#F2F4F5;font-family:'Outfit',sans-serif;min-height:100vh;overflow-x:clip;display:flex;flex-direction:column">
-    
-    <!-- STICKY NAV -->
-    <nav style="position:sticky;top:0;z-index:20;background:rgba(11,14,17,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)">
-      <div class="nav-inner" style="max-width:1120px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between">
-        <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none">
-          <svg width="28" height="28" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-            <path d="M52 68 L100 108 L148 60" stroke="#AAEC58" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M52 108 L100 68 L148 108" stroke="#AAEC58" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
-            <line x1="80" y1="140" x2="120" y2="140" stroke="#AAEC58" stroke-width="12" stroke-linecap="round" opacity="0.85"/>
-          </svg>
-          <span style="font-size:20px;letter-spacing:-.02em;line-height:1"><span style="color:#F2F4F5;font-weight:700">Lean</span><span style="color:#F2F4F5;font-weight:400;opacity:0.75">Reps</span></span>
-        </a>
-        <a href="/" style="display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:#AAEC58;text-decoration:none">
-          <span>&larr;</span> Back to Home
-        </a>
-      </div>
-    </nav>
+  <div class="page-shell page-shell--col">
+    <Nav variant="subpage" />
 
     <!-- MAIN CONTENT -->
-    <main style="flex:1;max-width:860px;margin:0 auto;padding:64px 32px 80px;width:100%">
-      
+    <main class="subpage-main subpage-main--narrow">
       <!-- HERO HEADER -->
       <div style="margin-bottom:40px">
         <h1 style="margin:0;font-size:48px;line-height:1.05;font-weight:700;letter-spacing:-.03em">
@@ -45,9 +50,8 @@ import Footer from '../../components/Footer.astro';
 
       <!-- SECTIONS CONTAINER -->
       <div style="display:flex;flex-direction:column;gap:24px">
-
         <!-- 1. Information Collection and Use -->
-        <section style="background:rgba(255,255,255,.045);border-radius:24px;padding:32px 30px;border:1px solid rgba(255,255,255,.07)">
+        <section class="card-surface" style="border-radius:24px;padding:32px 30px;border-color:rgba(255,255,255,.07)">
           <h2 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-.015em;display:flex;align-items:center;gap:10px">
             <span style="color:#AAEC58;font-family:'Space Grotesk',sans-serif;font-size:18px">01</span>
             Information Collection and Use
@@ -55,24 +59,24 @@ import Footer from '../../components/Footer.astro';
           <p style="margin:16px 0 0;font-size:15px;line-height:1.6;color:rgba(242,244,245,.65);text-align:justify">
             While using LeanReps, we prioritize your privacy by processing data locally. We do not require account registration or any personal identification to use the app.
           </p>
-          
+
           <div style="margin-top:20px;display:flex;flex-direction:column;gap:16px">
             <div style="display:flex;gap:14px;align-items:flex-start">
-              <span style="width:8px;height:8px;border-radius:999px;background:#AAEC58;flex:none;margin-top:8px"></span>
+              <span class="dot-lime" style="margin-top:8px"></span>
               <div style="font-size:14.5px;line-height:1.6;color:rgba(242,244,245,.65);text-align:justify">
                 <strong style="color:#F2F4F5">Camera and Video Data:</strong> We require access to your device's camera to count your repetitions, measure range of motion, and score form and tempo. <strong style="color:#AAEC58">Important:</strong> All image and pose processing happens <strong style="color:#F2F4F5">locally on your device</strong>. We do not upload, store, stream, or share your photos or camera feed to the cloud or our servers.
               </div>
             </div>
 
             <div style="display:flex;gap:14px;align-items:flex-start">
-              <span style="width:8px;height:8px;border-radius:999px;background:#AAEC58;flex:none;margin-top:8px"></span>
+              <span class="dot-lime" style="margin-top:8px"></span>
               <div style="font-size:14.5px;line-height:1.6;color:rgba(242,244,245,.65);text-align:justify">
                 <strong style="color:#F2F4F5">No Account Data:</strong> We do not collect names, email addresses, passwords, phone numbers, or social media profiles.
               </div>
             </div>
 
             <div style="display:flex;gap:14px;align-items:flex-start">
-              <span style="width:8px;height:8px;border-radius:999px;background:#AAEC58;flex:none;margin-top:8px"></span>
+              <span class="dot-lime" style="margin-top:8px"></span>
               <div style="font-size:14.5px;line-height:1.6;color:rgba(242,244,245,.65);text-align:justify">
                 <strong style="color:#F2F4F5">No Diagnostic Data:</strong> We currently do not use any third-party crash reporting or usage analytics tools. Your app activity remains entirely on your device.
               </div>
@@ -81,7 +85,7 @@ import Footer from '../../components/Footer.astro';
         </section>
 
         <!-- 2. Service Providers -->
-        <section style="background:rgba(255,255,255,.045);border-radius:24px;padding:32px 30px;border:1px solid rgba(255,255,255,.07)">
+        <section class="card-surface" style="border-radius:24px;padding:32px 30px;border-color:rgba(255,255,255,.07)">
           <h2 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-.015em;display:flex;align-items:center;gap:10px">
             <span style="color:#AAEC58;font-family:'Space Grotesk',sans-serif;font-size:18px">02</span>
             Service Providers
@@ -92,7 +96,7 @@ import Footer from '../../components/Footer.astro';
         </section>
 
         <!-- 3. Data Retention and Deletion -->
-        <section style="background:rgba(255,255,255,.045);border-radius:24px;padding:32px 30px;border:1px solid rgba(255,255,255,.07)">
+        <section class="card-surface" style="border-radius:24px;padding:32px 30px;border-color:rgba(255,255,255,.07)">
           <h2 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-.015em;display:flex;align-items:center;gap:10px">
             <span style="color:#AAEC58;font-family:'Space Grotesk',sans-serif;font-size:18px">03</span>
             Data Retention and Deletion
@@ -100,14 +104,14 @@ import Footer from '../../components/Footer.astro';
 
           <div style="margin-top:20px;display:flex;flex-direction:column;gap:16px">
             <div style="display:flex;gap:14px;align-items:flex-start">
-              <span style="width:8px;height:8px;border-radius:999px;background:#AAEC58;flex:none;margin-top:8px"></span>
+              <span class="dot-lime" style="margin-top:8px"></span>
               <div style="font-size:14.5px;line-height:1.6;color:rgba(242,244,245,.65);text-align:justify">
                 <strong style="color:#F2F4F5">Retention:</strong> Since we do not collect personal identifiers or maintain user accounts, we do not retain your personal data in a central database.
               </div>
             </div>
 
             <div style="display:flex;gap:14px;align-items:flex-start">
-              <span style="width:8px;height:8px;border-radius:999px;background:#AAEC58;flex:none;margin-top:8px"></span>
+              <span class="dot-lime" style="margin-top:8px"></span>
               <div style="font-size:14.5px;line-height:1.6;color:rgba(242,244,245,.65);text-align:justify">
                 <strong style="color:#F2F4F5">User Control:</strong> All workout history, session counts, and streak data are stored locally on your device. Deleting the app will remove any locally stored cached data.
               </div>
@@ -116,7 +120,7 @@ import Footer from '../../components/Footer.astro';
         </section>
 
         <!-- 4. Children’s Privacy -->
-        <section style="background:rgba(255,255,255,.045);border-radius:24px;padding:32px 30px;border:1px solid rgba(255,255,255,.07)">
+        <section class="card-surface" style="border-radius:24px;padding:32px 30px;border-color:rgba(255,255,255,.07)">
           <h2 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-.015em;display:flex;align-items:center;gap:10px">
             <span style="color:#AAEC58;font-family:'Space Grotesk',sans-serif;font-size:18px">04</span>
             Children’s Privacy
@@ -127,7 +131,7 @@ import Footer from '../../components/Footer.astro';
         </section>
 
         <!-- 5. Changes to This Privacy Policy -->
-        <section style="background:rgba(255,255,255,.045);border-radius:24px;padding:32px 30px;border:1px solid rgba(255,255,255,.07)">
+        <section class="card-surface" style="border-radius:24px;padding:32px 30px;border-color:rgba(255,255,255,.07)">
           <h2 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-.015em;display:flex;align-items:center;gap:10px">
             <span style="color:#AAEC58;font-family:'Space Grotesk',sans-serif;font-size:18px">05</span>
             Changes to This Privacy Policy
@@ -147,15 +151,13 @@ import Footer from '../../components/Footer.astro';
           </p>
           <div style="margin-top:18px;display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:12px;background:#0B0E11;color:#AAEC58;font-weight:600;font-size:14.5px">
             <span>By email:</span>
-            <a href="mailto:privacy@leanreps.com" style="color:#AAEC58;text-decoration:underline">privacy@leanreps.com</a>
+            <a href={`mailto:${PRIVACY_EMAIL}`} style="color:#AAEC58;text-decoration:underline">{PRIVACY_EMAIL}</a>
           </div>
         </section>
-
       </div>
     </main>
 
     <!-- FOOTER -->
     <Footer active="privacy" showHomeLink compact />
-
   </div>
 </Layout>
