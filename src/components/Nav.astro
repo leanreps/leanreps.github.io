@@ -1,23 +1,39 @@
 ---
-// Navigation component
+import BrandMark from './BrandMark.astro';
+
+interface Props {
+  variant?: 'home' | 'subpage';
+}
+
+const { variant = 'home' } = Astro.props;
+
+const homeLinks = [
+  { href: '/#how', label: 'How it works' },
+  { href: '/#exercises', label: 'Exercises' },
+  { href: '/#rep-scoring', label: 'Rep scoring' },
+  { href: '/#streak', label: 'Streak' },
+  { href: '/#your-data', label: 'Your Data' },
+  { href: '/#faq', label: 'FAQ' },
+];
 ---
-<nav style="position:sticky;top:0;z-index:20;background:rgba(11,14,17,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)">
-  <div class="nav-inner" style="max-width:1120px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between">
-    <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none" aria-label="LeanReps Home">
-      <svg width="28" height="28" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-        <path d="M52 68 L100 108 L148 60" stroke="#AAEC58" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M52 108 L100 68 L148 108" stroke="#AAEC58" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
-        <line x1="80" y1="140" x2="120" y2="140" stroke="#AAEC58" stroke-width="12" stroke-linecap="round" opacity="0.85"/>
-      </svg>
-      <span style="font-size:20px;letter-spacing:-.02em;line-height:1"><span style="color:#F2F4F5;font-weight:700">Lean</span><span style="color:#F2F4F5;font-weight:400;opacity:0.75">Reps</span></span>
+<header class="site-header">
+  <nav class="nav-inner" aria-label="Main navigation">
+    <a href="/" class="brand-link" aria-label="LeanReps Home">
+      <BrandMark size={28} wordmarkSize="20px" />
     </a>
-    <div class="nav-links" style="display:flex;align-items:center;gap:28px">
-      <a href="#how" style="font-size:13.5px;font-weight:500;color:rgba(242,244,245,.65)">How it works</a>
-      <a href="#rep-scoring" style="font-size:13.5px;font-weight:500;color:rgba(242,244,245,.65)">Rep scoring</a>
-      <a href="#streak" style="font-size:13.5px;font-weight:500;color:rgba(242,244,245,.65)">Streak</a>
-      <a href="#your-data" style="font-size:13.5px;font-weight:500;color:rgba(242,244,245,.65)">Your Data</a>
-      <a href="#faq" style="font-size:13.5px;font-weight:500;color:rgba(242,244,245,.65)">FAQ</a>
-      <a href="#cta" style="padding:10px 18px;border-radius:12px;background:#AAEC58;color:#0B0E11;font-size:13.5px;font-weight:700;display:inline-block;cursor:pointer;transition:transform .15s ease, background-color .15s ease">Get the app</a>
-    </div>
-  </div>
-</nav>
+    {variant === 'home' ? (
+      <div class="nav-links">
+        {homeLinks.map((link) => (
+          <a href={link.href} class="nav-link-item">
+            {link.label}
+          </a>
+        ))}
+        <a href="/#cta" class="nav-cta">Get the app</a>
+      </div>
+    ) : (
+      <a href="/" class="nav-back">
+        <span>&larr;</span> Back to Home
+      </a>
+    )}
+  </nav>
+</header>

@@ -1,0 +1,22 @@
+---
+interface Props {
+  size?: number;
+  wordmarkSize?: string;
+  compactWordmark?: boolean;
+}
+
+const {
+  size = 28,
+  wordmarkSize = '20px',
+  compactWordmark = false,
+} = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 200 200" fill="none" aria-hidden="true">
+  <path d="M52 68 L100 108 L148 60" stroke="#AAEC58" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M52 108 L100 68 L148 108" stroke="#AAEC58" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+  <line x1="80" y1="140" x2="120" y2="140" stroke="#AAEC58" stroke-width="12" stroke-linecap="round" opacity="0.85" />
+</svg>
+<span
+  class:list={['brand-wordmark', { 'brand-wordmark--compact': compactWordmark }]}
+  style={`font-size:${wordmarkSize}`}
+>Lean<span class="brand-wordmark-light">Reps</span></span>
