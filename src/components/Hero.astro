@@ -1,29 +1,23 @@
 ---
-// Hero component
+import StoreBadges from './StoreBadges.astro';
 ---
 <section class="hero-section" style="max-width:1120px;margin:0 auto;padding:16px 32px 0">
   <div class="hero-grid" style="display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start">
     <div>
       <h1 class="hero-heading" style="margin:0;font-size:56px;line-height:1.05;font-weight:700;letter-spacing:-.035em;text-wrap:balance">
-        <span style="display:block;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#AAEC58;margin-bottom:14px;font-family:'Space Grotesk',sans-serif">Reps Counter & Form Tracker</span>
-        Focus on your set,<br />We’ll handle the rest.
+        <span style="display:block;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#AAEC58;margin-bottom:14px;font-family:'Space Grotesk',sans-serif">AI Camera Rep Counter &amp; Form Tracker</span>
+        Count Every Rep.<br />Coach Every Movement.
       </h1>
       <p class="hero-desc" style="margin:20px 0 0;max-width:460px;font-size:16.5px;line-height:1.55;font-weight:400;color:rgba(242,244,245,.65)">
-        LeanReps uses your camera to automatically count your reps and score your form, depth, and tempo. No mid-set screen taps. Everything runs entirely on your device for total privacy.
+        Focus on your set — LeanReps handles the rest. On-device AI counts reps and scores depth, alignment, and tempo across 6 exercises. Zero taps. 100% private.
       </p>
-      <div class="hero-buttons" style="margin-top:32px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-        <a href="https://apps.apple.com/in/app/leanreps/id6813911526" target="_blank" rel="noopener noreferrer" style="display:inline-block;transition:transform .15s ease, opacity .15s ease" aria-label="Download on the App Store">
-          <img src="/app-store-badge.svg" alt="Download on the App Store" style="height:48px;width:auto;display:block" />
-        </a>
-        <div style="position:relative;display:inline-block;cursor:default;user-select:none">
-          <img src="/google-play-badge.svg" alt="Get it on Google Play (Coming soon)" style="height:48px;width:auto;display:block;opacity:.55;filter:saturate(.75)" />
-          <span aria-hidden="true" style="position:absolute;top:-9px;right:8px;padding:3px 8px;border-radius:999px;background:#0B0E11;border:1px solid rgba(170,236,88,.55);color:#AAEC58;font-family:'Space Grotesk',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.55);pointer-events:none">Coming soon</span>
-        </div>
+      <div style="margin-top:32px">
+        <StoreBadges class="hero-buttons" />
       </div>
       <div class="hero-stats" style="margin-top:30px;display:flex;gap:38px">
         <div>
           <div style="font:700 26px 'Space Grotesk', sans-serif;letter-spacing:-.02em">Live</div>
-          <div style="margin-top:2px;font-size:11.5px;font-weight:500;color:#8b99b0">form & rep scoring</div>
+          <div style="margin-top:2px;font-size:11.5px;font-weight:500;color:#8b99b0">form &amp; rep scoring</div>
         </div>
         <div>
           <div style="font:700 26px 'Space Grotesk', sans-serif;letter-spacing:-.02em">0</div>

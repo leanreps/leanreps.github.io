@@ -3,87 +3,91 @@ import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
 import HowItWorks from '../components/HowItWorks.astro';
+import ExercisesGrid from '../components/ExercisesGrid.astro';
 import FormScoring from '../components/FormScoring.astro';
 import Streak from '../components/Streak.astro';
 import ProgressPrivacy from '../components/ProgressPrivacy.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import Footer from '../components/Footer.astro';
+import { APP_STORE_URL, SITE_URL, SOCIAL_LINKS, SUPPORT_EMAIL } from '../data/site';
 
 const schema = {
-  "@context": "https://schema.org",
-  "@graph": [
+  '@context': 'https://schema.org',
+  '@graph': [
     {
-      "@type": "WebSite",
-      "@id": "https://leanreps.com/#website",
-      "url": "https://leanreps.com/",
-      "name": "LeanReps",
-      "description": "AI-powered camera rep counter and form analysis app that runs 100% on-device.",
-      "publisher": {
-        "@id": "https://leanreps.com/#organization"
-      }
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: 'LeanReps',
+      description: 'AI-powered camera rep counter and form analysis app that runs 100% on-device.',
+      publisher: {
+        '@id': `${SITE_URL}/#organization`,
+      },
     },
     {
-      "@type": "Organization",
-      "@id": "https://leanreps.com/#organization",
-      "name": "LeanReps",
-      "url": "https://leanreps.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://leanreps.com/apple-touch-icon.png",
-        "width": 180,
-        "height": 180
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'LeanReps',
+      url: `${SITE_URL}/`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/apple-touch-icon.png`,
+        width: 180,
+        height: 180,
       },
-      "sameAs": [
-        "https://x.com/Lean_Reps",
-        "https://www.youtube.com/@Lean_Reps"
+      sameAs: SOCIAL_LINKS.map((s) => s.href),
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'Customer Support',
+        email: SUPPORT_EMAIL,
+      },
+    },
+    {
+      '@type': 'MobileApplication',
+      '@id': `${SITE_URL}/#app`,
+      name: 'LeanReps',
+      alternateName: 'LeanReps — AI Camera Rep Counter & Form Tracker',
+      operatingSystem: 'iOS 18.2+',
+      applicationCategory: 'HealthAndFitnessApplication',
+      author: {
+        '@id': `${SITE_URL}/#organization`,
+      },
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+        availability: 'https://schema.org/InStock',
+      },
+      description:
+        "LeanReps automatically counts your reps and scores form, depth, alignment, and tempo using your phone's camera across 6 bodyweight exercises. 100% on-device and private.",
+      downloadUrl: APP_STORE_URL,
+      installUrl: APP_STORE_URL,
+      screenshot: `${SITE_URL}/og-image.png`,
+      featureList: [
+        'Automatic rep counting for push-ups, squats, jumping jacks, standing knee raises, plank shoulder taps, and lunges',
+        'Real-time depth and range of motion (ROM) scoring',
+        'Joint alignment and safety tracking across bodyweight movements',
+        'Cadence and tempo analysis with audio coaching cues',
+        '100% on-device processing with zero cloud video upload',
+        'Offline workout tracking without account or login',
       ],
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "Customer Support",
-        "email": "support@leanreps.com"
-      }
     },
-    {
-      "@type": "MobileApplication",
-      "@id": "https://leanreps.com/#app",
-      "name": "LeanReps",
-      "alternateName": "LeanReps — Reps Counter & Form Tracker",
-      "operatingSystem": "iOS 18.2+, Android 8.0+",
-      "applicationCategory": "HealthAndFitnessApplication",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
-      },
-      "description": "LeanReps automatically counts your reps and scores form, depth, and tempo using your phone's camera. 100% on-device and private.",
-      "downloadUrl": "https://apps.apple.com/in/app/leanreps/id6813911526",
-      "installUrl": "https://apps.apple.com/in/app/leanreps/id6813911526",
-      "screenshot": "https://leanreps.com/og-image.png",
-      "featureList": [
-        "Hands-free automatic rep counting via device camera",
-        "Real-time depth and range of motion (ROM) scoring",
-        "Joint alignment and safety tracking across movements",
-        "Cadence and tempo analysis",
-        "100% on-device processing with zero cloud video upload",
-        "Offline workout tracking without account or login"
-      ]
-    }
-  ]
+  ],
 };
 ---
 
 <Layout
-  title="LeanReps — Reps Counter & Form Tracker App"
-  description="LeanReps automatically counts your reps and scores form, depth, and tempo with your camera. 100% on-device & private. Download free."
+  title="LeanReps — AI Camera Rep Counter & Form Tracker App"
+  description="Count bodyweight reps automatically with your camera. Real-time AI form, depth, alignment, and tempo scoring across 6 exercises — 100% on-device and private."
   schema={schema}
 >
-  <div style="background:#05070a;color:#F2F4F5;font-family:'Outfit',sans-serif;min-height:100vh;overflow-x:clip">
-    <Nav />
+  <div class="page-shell">
+    <Nav variant="home" />
     <main>
       <Hero />
       <HowItWorks />
+      <ExercisesGrid />
       <FormScoring />
       <Streak />
       <ProgressPrivacy />

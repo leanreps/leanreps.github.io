@@ -1,7 +1,7 @@
 ---
-// CTA component
+import StoreBadges from './StoreBadges.astro';
 ---
-<section id="cta" class="section-pad" style="max-width:1120px;margin:0 auto;padding:112px 32px 0">
+<section id="cta" class="section-pad">
   <div class="cta-container cta-banner" style="border-radius:32px;background:#AAEC58;color:#0B0E11;padding:64px 56px;display:flex;align-items:center;justify-content:space-between;gap:40px;box-shadow:0 30px 60px -20px rgba(170,236,88,0.25)">
     <div>
       <h2 style="margin:0;font-size:44px;line-height:1.04;font-weight:700;letter-spacing:-.032em;max-width:460px">
@@ -11,14 +11,6 @@
         Free to start. No account, no wearable required. Just prop your phone and let LeanReps track your reps.
       </p>
     </div>
-    <div class="cta-buttons" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-      <a href="https://apps.apple.com/in/app/leanreps/id6813911526" target="_blank" rel="noopener noreferrer" style="display:inline-block;transition:transform .15s ease, opacity .15s ease" aria-label="Download on the App Store">
-        <img src="/app-store-badge.svg" alt="Download on the App Store" loading="lazy" decoding="async" style="height:50px;width:auto;display:block" />
-      </a>
-      <div style="position:relative;display:inline-block;border-radius:6px;background:#0B0E11;cursor:default;user-select:none">
-        <img src="/google-play-badge.svg" alt="Get it on Google Play (Coming soon)" loading="lazy" decoding="async" style="height:50px;width:auto;display:block;opacity:.6;filter:saturate(.75)" />
-        <span aria-hidden="true" style="position:absolute;top:-9px;right:8px;padding:3px 8px;border-radius:999px;background:#0B0E11;border:1.5px solid #AAEC58;color:#AAEC58;font-family:'Space Grotesk',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.25);pointer-events:none">Coming soon</span>
-      </div>
-    </div>
+    <StoreBadges height={50} lazy playOnLime class="cta-buttons" />
   </div>
 </section>

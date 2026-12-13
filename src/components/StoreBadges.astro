@@ -1,0 +1,58 @@
+---
+import { APP_STORE_URL } from '../data/site';
+
+interface Props {
+  height?: number;
+  lazy?: boolean;
+  playOnLime?: boolean;
+  class?: string;
+}
+
+const {
+  height = 48,
+  lazy = false,
+  playOnLime = false,
+  class: className = '',
+} = Astro.props;
+
+const imgStyle = `height:${height}px;width:auto;display:block`;
+const waitlistStyle = `height:${height}px`;
+---
+<div class:list={['store-badges', className]}>
+  <a
+    href={APP_STORE_URL}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="store-badge-link"
+    aria-label="Download on the App Store"
+  >
+    <img
+      src="/app-store-badge.svg"
+      alt="Download on the App Store"
+      loading={lazy ? 'lazy' : undefined}
+      decoding={lazy ? 'async' : undefined}
+      style={imgStyle}
+    />
+  </a>
+  <a
+    href="/android/"
+    class:list={['android-waitlist-btn', { 'android-waitlist-btn--on-lime': playOnLime }]}
+    style={waitlistStyle}
+    aria-label="Join the Android waitlist"
+  >
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" class="android-waitlist-icon" aria-hidden="true">
+      <line x1="8.4" y1="8.4" x2="6.1" y2="4.6" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+      <line x1="15.6" y1="8.4" x2="17.9" y2="4.6" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+      <path
+        fill="currentColor"
+        fill-rule="evenodd"
+        d="M4 16.5C4 11 7.6 7.4 12 7.4C16.4 7.4 20 11 20 16.5H4ZM9.2 11.7A1.1 1.1 0 1 0 9.2 13.9A1.1 1.1 0 1 0 9.2 11.7ZM14.8 11.7A1.1 1.1 0 1 0 14.8 13.9A1.1 1.1 0 1 0 14.8 11.7Z"
+      />
+    </svg>
+    <span class="android-waitlist-text">
+      <span class="android-waitlist-kicker">Join the</span>
+      <span class="android-waitlist-label">Android Waitlist</span>
+    </span>
+    <span class="android-waitlist-arrow" aria-hidden="true">&rarr;</span>
+  </a>
+</div>

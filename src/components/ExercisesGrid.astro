@@ -1,0 +1,22 @@
+---
+import { EXERCISES } from '../data/site';
+---
+<section id="exercises" class="section-pad">
+  <div class="section-eyebrow">Supported Exercises</div>
+  <h2 class="section-title" style="max-width:600px">
+    Six bodyweight movements. Tailored form scoring for each.
+  </h2>
+  <div class="exercises-grid">
+    {EXERCISES.map((exercise) => (
+      <div class="card-surface">
+        <span class="exercise-card-category">{exercise.category}</span>
+        <h3 style="margin:14px 0 0;font-size:20px;font-weight:600;letter-spacing:-.01em;color:#F2F4F5">
+          {exercise.name}
+        </h3>
+        <p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:#8b99b0">
+          {exercise.metrics}
+        </p>
+      </div>
+    ))}
+  </div>
+</section>

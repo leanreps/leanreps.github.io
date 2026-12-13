@@ -1,119 +1,59 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
-
-const faqs = [
-  {
-    q: "How do I get in touch with customer support?",
-    a: "You can email our team directly at support@leanreps.com. Whether you need help setting up your phone, have encountered a bug, or want to suggest new exercise movements, we are here to help and typically respond within 24 hours."
-  },
-  {
-    q: "Does it really count every rep?",
-    a: "Yes, and it's watching your body, not a timer. If a rep doesn't reach depth it still counts, but it pulls your depth score down — that's the point."
-  },
-  {
-    q: "What if it miscounts?",
-    a: "It can, mostly when your whole body isn't in frame or the room is very dark. Reframe and it recovers. There is no manual mid-set editing — just reframe and keep going."
-  },
-  {
-    q: "How do I set up my phone?",
-    a: "Prop it about four feet away at floor level, landscape, whole body in frame. A countdown gives you time to get down and set."
-  },
-  {
-    q: "Do I need a tripod?",
-    a: "No. Lean it against a wall, a water bottle, a shoe. It just needs to sit still and see all of you."
-  },
-  {
-    q: "Which movements does it support?",
-    a: "LeanReps supports multiple bodyweight movements — including push-ups, squats, and more — with new variations added regularly."
-  },
-  {
-    q: "Does it work in a dark room?",
-    a: "It needs enough light to clearly see your body outline. Normal indoor room lighting or daylight is plenty, but pitch darkness won't work."
-  },
-  {
-    q: "Is my video recorded or uploaded?",
-    a: "No. Frames are processed on your device and discarded immediately. Nothing is saved, nothing is sent, and there's no server to send it to."
-  },
-  {
-    q: "Do I need an account?",
-    a: "No account, no email, no login. Open it and start."
-  },
-  {
-    q: "Does it work offline?",
-    a: "Yes. Everything runs on your phone, so airplane mode is fine."
-  },
-  {
-    q: "Which phones does it work on?",
-    a: "LeanReps supports devices running Android 8.0 and above, as well as iOS 18.2 and newer."
-  },
-  {
-    q: "Will it drain my battery?",
-    a: "Very little — typically around 1–2% for a standard 10–15 minute workout session."
-  },
-  {
-    q: "Is it free?",
-    a: "LeanReps is completely free during our initial rollout while we bring the system to production grade with real users. You get full access to all features with zero ads and no credit card required. Once we reach our target standards and build our core community, we plan to introduce paid options."
-  },
-  {
-    q: "Do I need a watch or any other hardware?",
-    a: "No. Just your phone."
-  },
-  {
-    q: "What happens to my history if I get a new phone?",
-    a: "Your workout history is stored strictly on your local device for privacy. We are working on a local data export and transfer feature for an upcoming update."
-  },
-  {
-    q: "Do I need headphones for the voice cues?",
-    a: "No, your phone's built-in speaker is plenty. Voice cues can be toggled on or off per exercise in Settings, and you can also adjust default values and targets for each exercise."
-  }
-];
+import { FAQS } from '../../data/faqs';
+import { SITE_URL, SUPPORT_EMAIL } from '../../data/site';
 
 const schema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": faqs.map((faq) => ({
-    "@type": "Question",
-    "name": faq.q,
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": faq.a
-    }
-  }))
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: `${SITE_URL}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Support & FAQ',
+          item: `${SITE_URL}/support/`,
+        },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: FAQS.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.a,
+        },
+      })),
+    },
+  ],
 };
 ---
 
 <Layout
-  title="Support & FAQ — LeanReps"
-  description="Customer Support and Frequently Asked Questions for LeanReps. Contact our team, get troubleshooting assistance, and discover how to get the most out of your workouts."
-  canonicalUrl="https://leanreps.com/support/"
+  title="Support, Setup Guide & FAQ — LeanReps"
+  description="Customer support, phone setup tips, and FAQs for LeanReps. Learn how to frame upright or landscape workouts, troubleshoot rep counting, and contact our team."
+  canonicalUrl={`${SITE_URL}/support/`}
   schema={schema}
 >
-  <div style="background:#05070a;color:#F2F4F5;font-family:'Outfit',sans-serif;min-height:100vh;overflow-x:clip;display:flex;flex-direction:column">
-    
-    <!-- STICKY NAV -->
-    <nav style="position:sticky;top:0;z-index:20;background:rgba(11,14,17,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)">
-      <div class="nav-inner" style="max-width:1120px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between">
-        <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none">
-          <svg width="28" height="28" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-            <path d="M52 68 L100 108 L148 60" stroke="#AAEC58" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M52 108 L100 68 L148 108" stroke="#AAEC58" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
-            <line x1="80" y1="140" x2="120" y2="140" stroke="#AAEC58" stroke-width="12" stroke-linecap="round" opacity="0.85"/>
-          </svg>
-          <span style="font-size:20px;letter-spacing:-.02em;line-height:1"><span style="color:#F2F4F5;font-weight:700">Lean</span><span style="color:#F2F4F5;font-weight:400;opacity:0.75">Reps</span></span>
-        </a>
-        <a href="/" style="display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:#AAEC58;text-decoration:none">
-          <span>&larr;</span> Back to Home
-        </a>
-      </div>
-    </nav>
+  <div class="page-shell page-shell--col">
+    <Nav variant="subpage" />
 
     <!-- MAIN CONTENT -->
-    <main style="flex:1;max-width:920px;margin:0 auto;padding:64px 32px 80px;width:100%">
-      
+    <main class="subpage-main">
       <!-- HERO HEADER -->
       <div style="text-align:center;margin-bottom:48px">
-        <div style="font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#AAEC58">Support & Help Center</div>
+        <div class="section-eyebrow" style="font-size:12px">Support &amp; Help Center</div>
         <h1 style="margin:14px auto 0;font-size:48px;line-height:1.06;font-weight:700;letter-spacing:-.03em">
           How can we help you?
         </h1>
@@ -123,13 +63,13 @@ const schema = {
       </div>
 
       <!-- PRIMARY CONTACT CARD -->
-      <div class="support-hero-card" style="border-radius:28px;background:rgba(255,255,255,.04);border:1px solid rgba(170,236,88,.25);padding:36px 36px;position:relative;overflow:hidden;box-shadow:0 20px 50px -20px rgba(0,0,0,0.6)">
+      <div class="support-hero-card" style="border-radius:28px;background:rgba(255,255,255,.04);border:1px solid rgba(170,236,88,.25);padding:36px;position:relative;overflow:hidden;box-shadow:0 20px 50px -20px rgba(0,0,0,0.6)">
         <div style="position:absolute;top:0;right:0;width:320px;height:100%;background:radial-gradient(circle at right center, rgba(170,236,88,0.1) 0%, transparent 70%);pointer-events:none"></div>
         <div style="position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap">
           <div style="max-width:520px">
             <div style="display:flex;align-items:center;gap:12px">
               <span style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:rgba(170,236,88,.15);color:#AAEC58;flex:none">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect width="20" height="16" x="2" y="4" rx="2"></rect>
                   <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
                 </svg>
@@ -149,18 +89,18 @@ const schema = {
 
           <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
             <a
-              href="mailto:support@leanreps.com?subject=LeanReps%20Support%20Request"
-              class="support-mail-btn"
-              style="display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:14px;background:#AAEC58;color:#0B0E11;font-size:15px;font-weight:700;text-decoration:none;transition:transform .15s ease, background-color .15s ease, box-shadow .15s ease;box-shadow:0 10px 24px -8px rgba(170,236,88,.35)"
+              href={`mailto:${SUPPORT_EMAIL}?subject=LeanReps%20Support%20Request`}
+              class="btn-lime support-mail-btn"
+              style="padding:14px 28px;font-size:15px"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect width="20" height="16" x="2" y="4" rx="2"></rect>
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
               </svg>
               <span>Email Support</span>
             </a>
             <span style="font-size:12.5px;color:#8b99b0;padding-left:4px">
-              Direct: <a href="mailto:support@leanreps.com" style="color:#AAEC58;text-decoration:underline">support@leanreps.com</a>
+              Direct: <a href={`mailto:${SUPPORT_EMAIL}`} style="color:#AAEC58;text-decoration:underline">{SUPPORT_EMAIL}</a>
             </span>
           </div>
         </div>
@@ -168,15 +108,18 @@ const schema = {
 
       <!-- APP INFO & SYSTEM COMPATIBILITY CARDS -->
       <div class="support-info-grid" style="margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:20px">
-        <div style="background:rgba(255,255,255,.035);border-radius:20px;border:1px solid rgba(255,255,255,.07);padding:24px 22px">
+        <div class="card-surface" style="border-radius:20px;padding:24px 22px">
           <div style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#AAEC58;margin-bottom:8px">Compatibility</div>
           <h3 style="margin:0;font-size:17px;font-weight:600;color:#F2F4F5">Platform Requirements</h3>
           <p style="margin:10px 0 0;font-size:13.5px;line-height:1.55;color:rgba(242,244,245,.65)">
-            LeanReps runs on iOS 18.2+ and Android 8.0+. Standard device cameras are fully supported with zero extra hardware needed.
+            LeanReps is available now on iOS 18.2+, with Android 8.0+ coming soon. Standard device cameras work with zero extra hardware.
           </p>
+          <a href="/android/" style="margin-top:10px;display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600">
+            <span>Android waitlist</span> &rarr;
+          </a>
         </div>
 
-        <div style="background:rgba(255,255,255,.035);border-radius:20px;border:1px solid rgba(255,255,255,.07);padding:24px 22px">
+        <div class="card-surface" style="border-radius:20px;padding:24px 22px">
           <div style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#AAEC58;margin-bottom:8px">Privacy First</div>
           <h3 style="margin:0;font-size:17px;font-weight:600;color:#F2F4F5">100% Local On-Device</h3>
           <p style="margin:10px 0 0;font-size:13.5px;line-height:1.55;color:rgba(242,244,245,.65)">
@@ -184,27 +127,60 @@ const schema = {
           </p>
         </div>
 
-        <div style="background:rgba(255,255,255,.035);border-radius:20px;border:1px solid rgba(255,255,255,.07);padding:24px 22px">
+        <div class="card-surface" style="border-radius:20px;padding:24px 22px">
           <div style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#AAEC58;margin-bottom:8px">Resources</div>
           <h3 style="margin:0;font-size:17px;font-weight:600;color:#F2F4F5">Helpful Links</h3>
           <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;font-size:13.5px">
-            <a href="/privacypolicy/" style="color:#AAEC58;text-decoration:none;display:inline-flex;align-items:center;gap:4px">
+            <a href="/privacypolicy/" style="display:inline-flex;align-items:center;gap:4px">
               <span>Privacy Policy</span> &rarr;
             </a>
-            <a href="/#how" style="color:#AAEC58;text-decoration:none;display:inline-flex;align-items:center;gap:4px">
+            <a href="/#how" style="display:inline-flex;align-items:center;gap:4px">
               <span>How It Works Guide</span> &rarr;
             </a>
-            <a href="https://x.com/Lean_Reps" target="_blank" rel="noopener noreferrer me" style="color:#AAEC58;text-decoration:none;display:inline-flex;align-items:center;gap:4px">
+            <a href="/#exercises" style="display:inline-flex;align-items:center;gap:4px">
+              <span>Supported Exercises</span> &rarr;
+            </a>
+            <a href="https://x.com/Lean_Reps" target="_blank" rel="noopener noreferrer me" style="display:inline-flex;align-items:center;gap:4px">
               <span>Updates on X</span> &rarr;
             </a>
           </div>
         </div>
       </div>
 
+      <!-- SETUP & FRAMING GUIDE -->
+      <section style="margin-top:48px">
+        <div style="margin-bottom:20px">
+          <div class="section-eyebrow">Quick Setup Checklist</div>
+          <h2 style="margin:10px 0 0;font-size:28px;font-weight:700;letter-spacing:-.02em">
+            Phone Framing &amp; Troubleshooting
+          </h2>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));gap:16px">
+          <div class="card-surface" style="border-radius:20px;padding:22px">
+            <h3 style="margin:0;font-size:16px;font-weight:600;color:#F2F4F5">Upright or Landscape</h3>
+            <p style="margin:8px 0 0;font-size:13.5px;line-height:1.55;color:#8b99b0">
+              Both orientations are supported. Place your phone about four feet away at floor level and keep your whole body inside the frame.
+            </p>
+          </div>
+          <div class="card-surface" style="border-radius:20px;padding:22px">
+            <h3 style="margin:0;font-size:16px;font-weight:600;color:#F2F4F5">Floor vs. Standing Moves</h3>
+            <p style="margin:8px 0 0;font-size:13.5px;line-height:1.55;color:#8b99b0">
+              Lean the phone at floor level for push-ups and plank shoulder taps. Step back slightly for full head-to-toe framing on squats, lunges, jumping jacks, and knee raises.
+            </p>
+          </div>
+          <div class="card-surface" style="border-radius:20px;padding:22px">
+            <h3 style="margin:0;font-size:16px;font-weight:600;color:#F2F4F5">Lighting &amp; Permissions</h3>
+            <p style="margin:8px 0 0;font-size:13.5px;line-height:1.55;color:#8b99b0">
+              Use normal room lighting or daylight without strong glare behind you. If the camera feed stays blank, enable Camera access in device Settings for LeanReps.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <!-- FAQ SECTION -->
-      <div style="margin-top:64px">
+      <section style="margin-top:64px">
         <div style="text-align:center;margin-bottom:32px">
-          <div style="font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#AAEC58">Knowledge Base</div>
+          <div class="section-eyebrow">Knowledge Base</div>
           <h2 style="margin:12px 0 0;font-size:32px;font-weight:700;letter-spacing:-.025em">
             Frequently Asked Questions
           </h2>
@@ -213,79 +189,27 @@ const schema = {
           </p>
         </div>
 
-        <div class="faq-list" style="display:flex;flex-direction:column;gap:12px">
-          {faqs.map((faq) => (
-            <details class="faq-item" style="border-radius:20px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);overflow:hidden;transition:background-color .2s ease, border-color .2s ease">
-              <summary style="padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;font-size:16.5px;font-weight:600;color:#F2F4F5;user-select:none">
+        <div class="faq-list">
+          {FAQS.map((faq) => (
+            <details class="faq-item">
+              <summary class="faq-summary">
                 <span>{faq.q}</span>
-                <span class="faq-icon" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;background:rgba(255,255,255,.06);transition:transform .2s ease, background-color .2s ease">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <span class="faq-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M6 9l6 6 6-6" />
                   </svg>
                 </span>
               </summary>
-              <div style="padding:0 24px 22px;font-size:15px;line-height:1.6;color:rgba(242,244,245,.7);font-weight:400">
+              <div class="faq-answer">
                 {faq.a}
               </div>
             </details>
           ))}
         </div>
-      </div>
-
+      </section>
     </main>
 
     <!-- FOOTER -->
     <Footer active="support" showHomeLink compact />
-
   </div>
 </Layout>
-
-<style>
-  /* Remove default summary marker */
-  details summary::-webkit-details-marker {
-    display: none;
-  }
-  details summary::marker {
-    display: none;
-  }
-
-  /* Interactive hover and open states */
-  details.faq-item:hover {
-    background: rgba(255, 255, 255, .05) !important;
-    border-color: rgba(255, 255, 255, .11) !important;
-  }
-
-  details.faq-item[open] {
-    background: rgba(255, 255, 255, .055) !important;
-    border-color: rgba(170, 236, 88, .3) !important;
-  }
-
-  details.faq-item[open] .faq-icon {
-    transform: rotate(180deg);
-    background: rgba(170, 236, 88, .2) !important;
-    color: #AAEC58;
-  }
-
-  .support-mail-btn:hover {
-    background: #bcf772 !important;
-    transform: translateY(-2px);
-    box-shadow: 0 14px 28px -6px rgba(170, 236, 88, .45) !important;
-  }
-
-  @media (max-width: 768px) {
-    .support-hero-card {
-      padding: 28px 22px !important;
-    }
-  }
-
-  @media (max-width: 640px) {
-    details.faq-item summary {
-      padding: 18px 20px !important;
-      font-size: 15px !important;
-    }
-    details.faq-item div {
-      padding: 0 20px 18px !important;
-      font-size: 14px !important;
-    }
-  }
-</style>

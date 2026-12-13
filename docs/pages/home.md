@@ -10,8 +10,8 @@
 
 Passed to `src/layouts/Layout.astro`:
 
-- **`title`**: `LeanReps — Reps Counter & Form Tracker App`
-- **`description`**: `LeanReps automatically counts your reps and scores form, depth, and tempo with your camera. 100% on-device & private. Download free.`
+- **`title`**: `LeanReps — AI Camera Rep Counter & Form Tracker App`
+- **`description`**: `Count bodyweight reps automatically with your camera. Real-time AI form, depth, alignment, and tempo scoring across 6 exercises — 100% on-device and private.`
 - **`canonicalUrl`**: Default (`https://leanreps.com/`)
 - **`image`**: Default (`https://leanreps.com/og-image.png`)
 - **`schema`**: JSON-LD `@graph` containing 3 entities:
@@ -28,18 +28,19 @@ Passed to `src/layouts/Layout.astro`:
      - `contactPoint`: `Customer Support` / `support@leanreps.com`
   3. `MobileApplication` (`https://leanreps.com/#app`):
      - `name`: `LeanReps`
-     - `alternateName`: `LeanReps — Reps Counter & Form Tracker`
-     - `operatingSystem`: `iOS 18.2+, Android 8.0+`
+     - `alternateName`: `LeanReps — AI Camera Rep Counter & Form Tracker`
+     - `operatingSystem`: `iOS 18.2+`
      - `applicationCategory`: `HealthAndFitnessApplication`
+     - `author`: `https://leanreps.com/#organization`
      - `offers`: `price: "0"`, `priceCurrency: "USD"`, `availability: "https://schema.org/InStock"`
-     - `description`: `LeanReps automatically counts your reps and scores form, depth, and tempo using your phone's camera. 100% on-device and private.`
-     - `downloadUrl` / `installUrl`: `https://apps.apple.com/in/app/leanreps/id6813911526`
+     - `description`: `LeanReps automatically counts your reps and scores form, depth, alignment, and tempo using your phone's camera across 6 bodyweight exercises. 100% on-device and private.`
+     - `downloadUrl` / `installUrl`: `https://apps.apple.com/app/leanreps/id6813911526`
      - `screenshot`: `https://leanreps.com/og-image.png`
      - `featureList`:
-       - `Hands-free automatic rep counting via device camera`
+       - `Automatic rep counting for push-ups, squats, jumping jacks, standing knee raises, plank shoulder taps, and lunges`
        - `Real-time depth and range of motion (ROM) scoring`
-       - `Joint alignment and safety tracking across movements`
-       - `Cadence and tempo analysis`
+       - `Joint alignment and safety tracking across bodyweight movements`
+       - `Cadence and tempo analysis with audio coaching cues`
        - `100% on-device processing with zero cloud video upload`
        - `Offline workout tracking without account or login`
 
@@ -47,22 +48,23 @@ Passed to `src/layouts/Layout.astro`:
 
 ## Component Composition Order
 
-Rendered inside `<div style="background:#05070a;color:#F2F4F5;font-family:'Outfit',sans-serif;min-height:100vh;overflow-x:clip">`:
+Rendered inside `<div class="page-shell">`:
 
-1. [`Nav`](../components/nav.md) (`src/components/Nav.astro`)
+1. [`Nav`](../components/nav.md) (`variant="home"`)
 2. `<main>` containing in order:
-   1. [`Hero`](../components/hero.md) (`src/components/Hero.astro`)
-   2. [`HowItWorks`](../components/how-it-works.md) (`src/components/HowItWorks.astro` — `#how`)
-   3. [`FormScoring`](../components/form-scoring.md) (`src/components/FormScoring.astro` — `#rep-scoring`)
-   4. [`Streak`](../components/streak.md) (`src/components/Streak.astro` — `#streak`)
-   5. [`ProgressPrivacy`](../components/progress-privacy.md) (`src/components/ProgressPrivacy.astro` — `#your-data`)
-   6. [`Faq`](../components/faq.md) (`src/components/Faq.astro` — `#faq`)
-   7. [`Cta`](../components/cta.md) (`src/components/Cta.astro` — `#cta`)
-3. [`Footer`](../components/footer.md) (`src/components/Footer.astro`)
+   1. [`Hero`](../components/hero.md)
+   2. [`HowItWorks`](../components/how-it-works.md) (`#how`)
+   3. [`ExercisesGrid`](../components/exercises-grid.md) (`#exercises`)
+   4. [`FormScoring`](../components/form-scoring.md) (`#rep-scoring`)
+   5. [`Streak`](../components/streak.md) (`#streak`)
+   6. [`ProgressPrivacy`](../components/progress-privacy.md) (`#your-data`)
+   7. [`Faq`](../components/faq.md) (`#faq`)
+   8. [`Cta`](../components/cta.md) (`#cta`)
+3. [`Footer`](../components/footer.md)
 
 ---
 
 ## Consistency Rules & Invariants
 
-- The `MobileApplication` JSON-LD metadata (`operatingSystem`, `downloadUrl`, `price: "0"`, `featureList`) and `Organization.contactPoint.email` (`support@leanreps.com`) must stay aligned with the visible copy inside the composed components and `/support/`.
-- Section order and anchor IDs inside `<main>` must match the order of links in `Nav.astro`: `#how`, `#rep-scoring`, `#streak`, `#your-data`, `#faq`, `#cta`.
+- Section order and anchor IDs inside `<main>` must match the links in `Nav.astro`: `/#how`, `/#exercises`, `/#rep-scoring`, `/#streak`, `/#your-data`, `/#faq`, `/#cta`.
+- `MobileApplication` JSON-LD must stay aligned with `src/data/site.ts`, visible components, and `/support/`.
